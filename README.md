@@ -40,7 +40,17 @@ npm run test:e2e
 
 `npm run build`로 생성되는 `out/`만 배포합니다. `public/.nojekyll`을 함께 내보내 `_next` 정적 파일이 Jekyll 처리에서 누락되지 않도록 합니다. 사용자/조직 사이트는 basePath가 비어 있어야 합니다. 프로젝트 사이트는 `NEXT_PUBLIC_BASE_PATH=/저장소이름 npm run build`로 빌드합니다. 로컬에서도 같은 환경변수를 지정해 `npm start`로 확인할 수 있습니다.
 
-현재 CI는 검증과 빌드만 수행합니다. Pages 설정·배포 워크플로 실행·커밋·푸시는 하지 않았습니다.
+`.github/workflows/pages.yml`은 `main` push 또는 수동 실행 시 검증·빌드 후 `out/`만 GitHub Pages에 배포합니다. Pages 설정에서 받은 경로를 빌드에 적용합니다. 별도 Supabase 키나 개인 토큰은 필요하지 않습니다.
+
+최초 설정:
+
+1. GitHub 저장소의 **Settings → Pages → Build and deployment → Source → GitHub Actions**를 선택합니다.
+2. 워크플로 파일을 커밋하고 `main`에 push합니다.
+3. **Actions → Deploy GitHub Pages**에서 완료 여부와 배포 URL을 확인합니다. 필요하면 **Run workflow**로 재실행합니다.
+
+현재 저장소 `AWS-Student-Builder-Group-at-Sogang/asbg-sgu.github.io`는 프로젝트 사이트이므로 기본 예상 주소는 `https://aws-student-builder-group-at-sogang.github.io/asbg-sgu.github.io/`입니다. 실제 주소는 Pages 설정과 배포 결과에서 확인하세요. 조직 루트 주소를 사용하려면 조직 이름과 일치하는 별도 저장소 이름이 필요합니다.
+
+워크플로는 로컬에 준비했으며 GitHub 설정·커밋·푸시·실제 배포는 실행하지 않았습니다.
 
 ## 백업
 

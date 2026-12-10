@@ -1198,3 +1198,90 @@ PGlite에서는 두 실제 마이그레이션과 RLS를 실행했다. 서버 액
 - 점검한 현재 업로드 후보에서는 실제 비밀키를 발견하지 않았다. 범용 패턴 검사는 모든 종류의 민감정보 부재를 보증하지 않으며 이후 추가 파일도 확인이 필요하다.
 - .gitignore는 Git의 파일 추가에 적용된다. 브라우저에서 파일을 직접 업로드할 때에는 .env·backup 등의 제외를 직접 확인해야 한다.
 - 백업은 로컬에만 남는다. 커밋·푸시·배포는 미수행이며 Pages 자동 게시 설정은 별도다.
+
+---
+
+## CH-20261210-007 — main push refspec 오류 원인 확인
+
+- 시작: 2026-12-10 21:53 KST
+- 종료: 2026-12-10 21:53 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> git push origin main 실행 시 error: src refspec main does not match any 오류 발생. 이거 왜이래
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- Git 작업 상태 보존 및 요청 없는 커밋·푸시 금지 원칙.
+
+### 수행 내용
+
+- 현재 로컬 브랜치가 master이며 첫 커밋 200395f가 존재함을 확인했다.
+- main이라는 로컬 브랜치를 지정해서 생긴 오류로 판단했다. main으로 이름을 변경한 뒤 push하는 명령을 안내한다.
+
+### 결과물
+
+- 애플리케이션 코드 변경 없음. 브랜치 변경·커밋·푸시는 실행하지 않았다.
+
+### 검증
+
+- git status --short --branch, git symbolic-ref --short HEAD, git log -1, git remote -v로 확인 완료.
+- 코드 변경 없는 진단으로 빌드·테스트 미실행.
+
+### 남은 작업 및 주의사항
+
+- 사용자가 브랜치 이름 변경 및 push를 실행하면 된다. 원격 브랜치 상태는 조회하지 않았다.
+
+---
+
+## CH-20261210-008 — GitHub Pages 자동 배포 워크플로 준비
+
+- 시작: 2026-12-10 21:54 KST
+- 종료: 2026-12-10 21:56 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 올렸어. 이제 어떻게 해?
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- 정적 운영 명세의 GitHub Pages 배포 및 basePath 요구사항.
+
+### 수행 내용
+
+- main 브랜치와 원격 저장소, 기존 CI 및 정적 설정을 확인했다.
+- 기존 이력 변경을 보존하며 GitHub 공식 Next.js Pages 워크플로를 참고해 배포 파일을 추가했다.
+- main push 및 수동 실행, 검증 후 정적 빌드, out artifact 게시, 배포 작업에 한정한 pages write/id-token 권한을 설정했다.
+- configure-pages 출력 base_path를 빌드 환경변수로 연결했다. 현재 원격은 조직 이름과 다른 프로젝트 저장소이므로 기본 경로 /asbg-sgu.github.io를 검증했다.
+- 공식 참고: https://raw.githubusercontent.com/actions/starter-workflows/main/pages/nextjs.yml 및 https://raw.githubusercontent.com/actions/configure-pages/v5/action.yml .
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| .github/workflows/pages.yml | 검사·정적 빌드·Pages 자동 배포 |
+| README.md | 최초 Pages 설정과 배포 확인 방법 |
+
+### 검증
+
+| 명령 또는 확인 방법 | 결과 |
+| --- | --- |
+| NEXT_PUBLIC_BASE_PATH=/asbg-sgu.github.io npm run build | 통과, 타입 검사 포함 정적 출력 |
+| 정적 HTML 및 출력 검사 | 내부 링크·_next 자산 경로 접두사, 편집 페이지, .nojekyll 존재 및 backup 제외 확인 |
+| Prettier 및 git diff --check | 통과 |
+| GitHub 실제 Actions 실행 | 미실행: 로컬 워크플로 준비만 수행 |
+
+### 남은 작업 및 주의사항
+
+- GitHub Settings → Pages → Source를 GitHub Actions로 선택하고 변경 파일 commit/push 필요. 원격 설정·커밋·푸시·배포는 직접 실행하지 않았다.
+- 현재 out 결과물은 프로젝트 경로가 적용된 빌드다. 로컬 미리보기 시 같은 NEXT_PUBLIC_BASE_PATH를 사용한다.
