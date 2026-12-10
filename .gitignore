@@ -1,0 +1,32 @@
+.env
+
+# Application artifacts and private configuration
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel/
+*.log
+
+/playwright-report/
+/test-results/
+
+/.next-e2e/
+
+# Local-only legacy implementation (preserved on disk)
+/backup/
+
+# Local credentials and editor/OS artifacts
+/.aws/
+/.codex/
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/

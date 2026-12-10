@@ -1,0 +1,49 @@
+# ASBG Sogang
+
+학회 메인·소개, 세션 및 행사 아카이브, Core Team 소개를 제공하는 정적 Next.js 사이트입니다. Supabase나 회원 로그인이 필요하지 않습니다.
+
+## 개발과 검증
+
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm start
+npm run test:e2e
+```
+
+`npm start`는 이미 생성된 `out/`을 127.0.0.1:3200에서 확인하는 로컬 정적 서버입니다. 운영 백엔드가 아닙니다. E2E는 빌드 후 실행하며 Playwright Chromium이 필요합니다.
+
+## 콘텐츠 편집
+
+- `content/archive.json`: 세션·행사 배열. `id`, `title`, `date`, `type`, `summary`, `body`를 사용합니다. 본문은 Markdown 문자열입니다.
+- `content/team.json`: 운영진 배열. `name`, `role`, `introduction`, 선택적 HTTPS `link`.
+- `content/site.json`: `socialLinks`에 공식 링크의 `label`, `url` 설정.
+- `public/images/`: 이미지 파일. 본문에는 `![설명](/images/파일명.png)`로 작성합니다.
+
+실제 콘텐츠는 아직 등록하지 않았습니다. 기존 원격 DB·Storage 내용도 이관하지 않았습니다. 공개 사이트의 모든 콘텐츠는 방문자가 열람할 수 있으므로 공개할 정보만 넣습니다.
+
+세션 목록의 **기록 업로드·수정·삭제**에서 `/sessions/manage/` 작업 화면을 열 수 있습니다.
+
+1. 저장소의 최신 `content/archive.json`을 업로드합니다. 기본 작업본은 현재 배포된 기록입니다.
+2. 새 기록 작성 또는 목록의 수정/삭제를 사용합니다. Markdown 파일 업로드와 미리보기를 지원합니다.
+3. 입력한 내용은 **작업본에 적용**하고 **전체 archive.json 내려받기**를 누릅니다.
+4. 내려받은 파일을 저장소의 `content/archive.json`에 반영합니다. 다른 사람의 최신 변경이 있는지 먼저 비교하세요.
+5. 이미지 파일은 `public/images/`에 별도로 올리고 사이트를 다시 배포합니다.
+
+적용한 작업본은 해당 브라우저에 임시 보관하며 버튼으로 복원할 수 있습니다. 브라우저 저장과 파일 다운로드만으로 공개 사이트가 바뀌지는 않습니다. 파일을 내려받기 전에 적용하지 않은 입력이 있으면 다운로드가 차단됩니다.
+
+## GitHub Pages
+
+`npm run build`로 생성되는 `out/`만 배포합니다. `public/.nojekyll`을 함께 내보내 `_next` 정적 파일이 Jekyll 처리에서 누락되지 않도록 합니다. 사용자/조직 사이트는 basePath가 비어 있어야 합니다. 프로젝트 사이트는 `NEXT_PUBLIC_BASE_PATH=/저장소이름 npm run build`로 빌드합니다. 로컬에서도 같은 환경변수를 지정해 `npm start`로 확인할 수 있습니다.
+
+현재 CI는 검증과 빌드만 수행합니다. Pages 설정·배포 워크플로 실행·커밋·푸시는 하지 않았습니다.
+
+## 백업
+
+`backup/backend-20261210/`에는 전환 전 소스·설정·명세·DB 마이그레이션·테스트를 보관했습니다. 원본 대조 해시는 `manifest.json`에 있습니다. 백업은 타입 검사·lint·테스트·포맷에서 제외하고 배포하지 않습니다. `/backup/`은 Git에서도 제외하므로 GitHub에 올라가지 않습니다. 이 백업을 보관하려면 로컬 폴더를 따로 보관하세요.
+
+실제 `.env`는 원래 위치에 그대로 보존하고 Git에서 제외합니다. 백업에는 비밀키 파일이나 원격 데이터가 포함되지 않습니다. 자세한 내용은 `backup/README.md`, 작업 이력은 `docs/Codex-History.md`를 참고하세요.

@@ -1,0 +1,16 @@
+node_modules
+.next
+coverage
+package-lock.json
+next-env.d.ts
+AGENTS.md
+docs/Requirements-Specification.md
+docs/Design-Guide.md
+.env*
+
+.next-e2e
+playwright-report
+test-results
+
+backup
+out
