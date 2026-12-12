@@ -37,7 +37,13 @@ export default function RootLayout({
         </main>
         <footer className="site-footer page-shell">
           <p>AWS Student Builder Group at Sogang Univ</p>
-          <p>함께 배우고, 직접 만들고, 경험을 나눕니다.</p>
+          <div className="footer-end">
+            <p>함께 배우고, 직접 만들고, 경험을 나눕니다.</p>
+            <details className="footer-tools">
+              <summary aria-label="사이트 도구">···</summary>
+              <Link href="/sessions/manage">기록 업로드·수정·삭제</Link>
+            </details>
+          </div>
         </footer>
       </body>
     </html>

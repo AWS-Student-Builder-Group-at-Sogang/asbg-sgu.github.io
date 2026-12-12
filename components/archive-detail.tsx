@@ -20,7 +20,7 @@ export function ArchiveDetail() {
     );
   return (
     <article className="reading-width">
-      <header className="intro">
+      <header className="entry-header">
         <div className="entry-meta">
           <span className="badge">{typeLabels[entry.type]}</span>
           <time dateTime={entry.date}>{entry.date}</time>
@@ -32,7 +32,6 @@ export function ArchiveDetail() {
       <div className="separated">
         <div className="button-row">
           <Link href="/sessions">전체 기록 보기</Link>
-          <Link href="/sessions/manage">기록 편집</Link>
         </div>
       </div>
     </article>

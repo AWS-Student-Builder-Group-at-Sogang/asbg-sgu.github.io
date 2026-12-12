@@ -93,6 +93,8 @@ h3 {
 }
 .page-shell {
   width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
   min-width: 0;
   padding-inline: clamp(20px, 3vw, 64px);
 }
@@ -153,7 +155,7 @@ h3 {
   font-size: 14px;
 }
 .intro {
-  padding-block: var(--space-4) var(--space-16);
+  padding-block: 0 var(--space-12);
 }
 .eyebrow {
   color: var(--color-text-secondary);
@@ -165,7 +167,8 @@ h3 {
 }
 .intro-description {
   color: var(--color-text-secondary);
-  margin-block: var(--space-6);
+  margin-top: var(--space-6);
+  line-height: 1.75;
 }
 .button {
   display: inline-flex;
@@ -221,6 +224,11 @@ h3 {
   border-top: 0;
 }
 .section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--color-control-border);
 }
@@ -412,7 +420,7 @@ summary {
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-6);
+  gap: var(--space-3);
   align-items: center;
   margin-top: var(--space-6);
 }
@@ -685,8 +693,7 @@ select {
 }
 .session-card {
   min-width: 0;
-  height: 320px;
-  overflow-y: auto;
+  min-height: 240px;
   padding: var(--space-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -776,5 +783,85 @@ select {
 @media (max-width: 760px) {
   .editor-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Shared rhythm for public pages and the quiet footer tools menu. */
+h3 {
+  line-height: 1.5;
+}
+.section-heading > a {
+  flex-shrink: 0;
+}
+.intro-description,
+.session-card p,
+.about-activities p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.about-activities .management-section p:last-child {
+  margin-bottom: 0;
+}
+.filters input,
+.filters select {
+  height: 48px;
+}
+.entry-header .lead {
+  margin-bottom: 0;
+}
+.markdown > :first-child {
+  margin-top: 0;
+}
+.markdown img {
+  margin-block: var(--space-6);
+  border-radius: var(--radius-card);
+}
+.footer-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.site-footer {
+  align-items: center;
+}
+.footer-tools {
+  position: relative;
+  flex-shrink: 0;
+}
+.footer-tools summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  list-style: none;
+  text-decoration: none;
+  font-size: 20px;
+  line-height: 1;
+}
+.footer-tools summary::-webkit-details-marker {
+  display: none;
+}
+.footer-tools > a {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+@media (max-width: 767px) {
+  .intro {
+    padding-bottom: var(--space-8);
+  }
+  .site-footer {
+    align-items: stretch;
+  }
+  .footer-end {
+    justify-content: space-between;
+  }
+  .session-card {
+    min-height: 0;
   }
 }

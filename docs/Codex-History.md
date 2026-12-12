@@ -1285,3 +1285,118 @@ PGlite에서는 두 실제 마이그레이션과 RLS를 실행했다. 서버 액
 
 - GitHub Settings → Pages → Source를 GitHub Actions로 선택하고 변경 파일 commit/push 필요. 원격 설정·커밋·푸시·배포는 직접 실행하지 않았다.
 - 현재 out 결과물은 프로젝트 경로가 적용된 빌드다. 로컬 미리보기 시 같은 NEXT_PUBLIC_BASE_PATH를 사용한다.
+
+---
+
+## CH-20261212-001 — Pages 설정 오류 진단 및 Actions 런타임 갱신
+
+- 시작: 2026-12-12 13:03 KST
+- 종료: 2026-12-12 13:04 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> GitHub Actions build에서 configure-pages/v5의 Get Pages site failed / Not Found 오류와 checkout@v4, configure-pages@v5, setup-node@v4의 Node.js 20 deprecated 경고가 발생했다.
+> 저번에 하다가 github actions 돌리는데 이런 오류 떴어. 그리고 주소 https://aws-student-builder-group-at-sogang.github.io/asbg-sgu.github.io/ 로 된다고 했었는데 이거 나중에 도메인 사서 등록하면 수정되지?
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md: 기술 및 운영, R-04.
+- docs/Functional-Specification.md: 정적 운영 및 Pages basePath.
+
+### 수행 내용
+
+- 명세·최근 이력·Git 상태·워크플로·package.json을 확인했다. 시작 시 작업 트리는 깨끗했다.
+- Pages 초기 설정 오류와 Action 자체 Node 런타임 경고를 구분해 GitHub 공식 문서를 확인했다. 원격 설정은 직접 조회하지 않았으므로 Source 설정 확인 및 재실행을 안내한다.
+- ci/pages 워크플로의 checkout·setup-node 및 pages의 configure-pages를 공식 action.yml에서 node24 사용을 확인한 v6로 갱신했다. 프로젝트 Node 버전 24는 유지했다.
+- enablement는 별도 권한 토큰이 필요하므로 추가하지 않고 기존 수동 최초 설정을 유지했다.
+- README에 오류 대응과 커스텀 도메인 등록·DNS·HTTPS·재빌드 절차를 보완했다. 기존 base_path 출력 연동은 유지했다.
+- 애플리케이션 코드 및 명세 변경 없음. 커밋·푸시·원격 설정·배포는 실행하지 않았다.
+- 참고: https://raw.githubusercontent.com/actions/configure-pages/v6/action.yml , https://raw.githubusercontent.com/actions/checkout/v6/action.yml , https://raw.githubusercontent.com/actions/setup-node/v6/action.yml 및 README의 GitHub 공식 문서 링크.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| `.github/workflows/ci.yml`, `.github/workflows/pages.yml` | Node.js 24 기반 Actions 버전으로 갱신 |
+| `README.md` | Pages 오류 대응 및 향후 커스텀 도메인 연결 설명 |
+
+### 검증
+
+| 명령 또는 확인 방법 | 결과 |
+| --- | --- |
+| `npx --no-install prettier --check .github/workflows/ci.yml .github/workflows/pages.yml README.md` | 통과 |
+| `git diff --check` | 통과 |
+| 공식 v6 action.yml 및 로컬 워크플로 대조 | Node 24 런타임·기존 입력 호환 확인 |
+| lint·타입 검사·앱 테스트·빌드 | 미실행: 앱 코드 변경 없이 Action 버전과 문서만 변경 |
+| GitHub Actions 실제 실행 | 미실행: 원격 Pages 설정·변경 반영 후 확인 필요 |
+
+### 남은 작업 및 주의사항
+
+- 저장소 Settings → Pages → Source를 GitHub Actions로 설정하고 변경 파일을 커밋·푸시한 뒤 실행 결과를 확인해야 한다. 원격 설정·실제 배포 성공 여부는 미확인이다.
+
+
+---
+
+## CH-20261212-002 — 화면 간격 정리와 기록 관리 진입점 이동
+
+- 시작: 2026-12-12 13:17 KST
+- 종료: 2026-12-12 13:20 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 전반적으로 줄 간격이나 높이 위치 등이 정렬이 제대로 되어 있지가 않네. 메인화면에서 코어팀 소개는 빼고 기록 업로드·수정·삭제 버튼을 잘 안 보이는 곳에 숨겨줘. 알고 있는 사람만 찾을 수 있도록. 그리고 세션 내용 넣을 때 사진 넣을 수 있는 방법 찾아줘. 그냥 images 디렉토리 하나 만들어서 하면 될 것 같긴 한데
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md: R-01, R-02, R-04, AT-05.
+- docs/Functional-Specification.md: 화면, 정적 운영, 쓰기 방식. 최신 지시에 따라 메인 구성과 관리 링크 위치를 갱신한다.
+
+### 수행 내용
+
+- 명세, 이력, Git 변경, 앱 및 테스트, 설치된 Next.js public/static export 가이드를 확인했다.
+- 기존 워크플로·README·이력 변경을 보존한다. 이미지 렌더러는 이미 /images/ 및 basePath를 지원한다.
+
+- 메인 Core Team 소개를 제거하고 목록·상세 관리 링크를 푸터의 접힌 사이트 도구 메뉴로 옮겼다. 직접 관리 URL과 Core Team 전용 페이지는 유지했다.
+- 공통 최대 폭, 제목·링크 정렬, 줄 간격·섹션 여백·검색 입력 높이 및 내용에 따라 늘어나는 카드 높이를 정리했다.
+- 사진 폴더와 본문 예시, 로컬·배포 미리보기 차이, JSON과 사진의 별도 반영 방법을 마련했다. 기존 안전한 Markdown 렌더러를 유지했다.
+- 최신 요청에 맞게 두 명세를 갱신했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/globals.css | 공통 정렬·간격·카드 및 푸터 스타일 |
+| app/(public)/page.tsx | 메인 Core Team 소개 제거 |
+| app/(public)/sessions/page.tsx, components/archive-detail.tsx, app/layout.tsx | 관리 진입점 이동, 상세 본문 간격 |
+| public/images/sessions/.gitkeep | 사진 보관 디렉터리 |
+| components/archive-editor.tsx, README.md | 사진 경로 예시와 사용 안내 |
+| docs/Requirements-Specification.md, docs/Functional-Specification.md | 승인된 화면 구성 변경 반영 |
+
+### 검증
+
+| 명령 또는 확인 방법 | 결과 |
+| --- | --- |
+| npm run lint | 통과 |
+| npm run typecheck | 통과 |
+| npm test | 4개 통과 |
+| npm run build | 정적 출력 통과 |
+| npm run test:e2e | 3개 통과 |
+| Playwright 1440px·390px 공개 4개 경로 | 가로 넘침 없음, 관리 메뉴 접힘·열림 확인 |
+| 메인 데스크톱·모바일 스크린샷 확인 | 제목·링크 및 간격 확인 |
+| git diff --check | 통과 |
+
+- 추가 브라우저 검증은 처음 샌드박스 Chromium 실행 제한으로 실패했으며 권한 확장 재실행 후 통과했다.
+
+### 남은 작업 및 주의사항
+
+- 커밋·푸시·배포는 실행하지 않았다. 실제 세션 사진은 사용자가 폴더에 추가하고 기록 JSON과 함께 반영해야 한다. 메뉴 접기는 접근 권한 제한이 아니다.

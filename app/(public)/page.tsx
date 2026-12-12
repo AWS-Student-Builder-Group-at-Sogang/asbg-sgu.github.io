@@ -24,7 +24,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-      <div className="home-columns">
+      <div className="home-archive">
         <section>
           <div className="section-heading">
             <h2>최근 세션 및 행사</h2>
@@ -42,18 +42,6 @@ export default function HomePage() {
           {!archive.length && (
             <p className="empty-state">새로운 활동 기록을 준비하고 있습니다.</p>
           )}
-        </section>
-        <section>
-          <div className="section-heading">
-            <h2>Core Team</h2>
-          </div>
-          <p className="lead">
-            함께 배울 주제를 찾고, 만남을 준비하고, 학회의 경험을 이어가는
-            사람들입니다.
-          </p>
-          <Link className="button secondary" href="/core-team">
-            운영진 소개
-          </Link>
         </section>
       </div>
     </>

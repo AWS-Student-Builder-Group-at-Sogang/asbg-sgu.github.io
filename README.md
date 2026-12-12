@@ -50,10 +50,32 @@ npm run test:e2e
 
 현재 저장소 `AWS-Student-Builder-Group-at-Sogang/asbg-sgu.github.io`는 프로젝트 사이트이므로 기본 예상 주소는 `https://aws-student-builder-group-at-sogang.github.io/asbg-sgu.github.io/`입니다. 실제 주소는 Pages 설정과 배포 결과에서 확인하세요. 조직 루트 주소를 사용하려면 조직 이름과 일치하는 별도 저장소 이름이 필요합니다.
 
-워크플로는 로컬에 준비했으며 GitHub 설정·커밋·푸시·실제 배포는 실행하지 않았습니다.
+`Read Pages configuration` 단계에서 `Get Pages site failed / Not Found`가 나오면 먼저 위의 Source 설정을 확인하고 워크플로를 다시 실행하세요. 이미 GitHub Actions로 설정했다면 저장소의 Pages 사용 가능 여부와 조직 정책·권한을 확인하세요. `enablement: true`는 기본 `GITHUB_TOKEN` 외 별도 권한의 토큰이 필요하므로 최초 설정은 저장소 설정 화면에서 진행합니다.
+
+Node.js 20 지원 종료 경고를 해결하도록 `checkout`, `setup-node`, `configure-pages`는 Node.js 24 기반 `v6`를 사용합니다. `setup-node`의 `node-version: 24`는 프로젝트 빌드용 Node 버전이며 Action 자체의 실행 런타임과는 별개입니다.
+
+나중에 구매한 도메인을 연결할 수 있습니다. **Settings → Pages → Custom domain**에 도메인을 등록하고 도메인 업체의 DNS를 GitHub Pages로 연결한 뒤, 인증서가 준비되면 **Enforce HTTPS**를 활성화하세요. 이 저장소에 직접 연결한 커스텀 도메인에서는 `/asbg-sgu.github.io` 없이 루트 주소를 사용할 수 있습니다. 도메인 설정 후 워크플로를 다시 실행하면 `configure-pages`의 `base_path`를 받아 새 경로로 빌드합니다. GitHub Actions 배포에서는 별도의 `CNAME` 파일이 필요하지 않습니다.
+
+공식 안내: [게시 소스 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [커스텀 도메인 연결](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
 ## 백업
 
 `backup/backend-20261210/`에는 전환 전 소스·설정·명세·DB 마이그레이션·테스트를 보관했습니다. 원본 대조 해시는 `manifest.json`에 있습니다. 백업은 타입 검사·lint·테스트·포맷에서 제외하고 배포하지 않습니다. `/backup/`은 Git에서도 제외하므로 GitHub에 올라가지 않습니다. 이 백업을 보관하려면 로컬 폴더를 따로 보관하세요.
 
 실제 `.env`는 원래 위치에 그대로 보존하고 Git에서 제외합니다. 백업에는 비밀키 파일이나 원격 데이터가 포함되지 않습니다. 자세한 내용은 `backup/README.md`, 작업 이력은 `docs/Codex-History.md`를 참고하세요.
+
+### 세션 사진 넣기
+
+1. 사진을 `public/images/sessions/` 아래에 넣습니다. 예: `public/images/sessions/week-01.jpg`. 파일명과 폴더명에는 영문·숫자·하이픈·밑줄을 사용하고 공백은 피하세요.
+2. 기록 편집 화면의 Markdown 본문에서 원하는 위치에 다음을 작성합니다.
+
+   ```markdown
+   ![1주차 핸즈온 실습 현장](/images/sessions/week-01.jpg)
+   ```
+
+3. 미리보기로 확인하고 작업본을 적용한 뒤 `archive.json`을 다운로드합니다. 로컬 사진은 개발 서버에서는 바로 확인할 수 있고, 배포된 편집 화면에서는 사진이 먼저 배포되어 있어야 보입니다.
+4. `content/archive.json`과 사진 파일을 함께 저장소에 반영하고 다시 배포합니다. 사진은 JSON에 포함되지 않습니다.
+
+본문 경로에 `public`이나 GitHub Pages 저장소 이름을 붙이지 마세요. 사이트가 배포 경로를 자동으로 붙입니다. JPG·PNG·WebP 파일을 사용하고, 사진을 적절히 압축하면 본문을 더 빠르게 읽을 수 있습니다. HTTPS 이미지 주소도 사용할 수 있습니다.
+
+기록 편집 화면은 푸터 오른쪽 `···` → **기록 업로드·수정·삭제** 또는 `/sessions/manage/`에서 엽니다. 메뉴를 접는 것은 접근 권한 제한이 아니며 실제 공개 변경에는 저장소 반영·배포가 필요합니다.

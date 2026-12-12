@@ -421,9 +421,9 @@ export function ArchiveEditor() {
                   onChange={(event) => update("body", event.target.value)}
                 />
                 <p className="hint">
-                  이미지는 ![설명](/images/파일명.png) 또는 HTTPS 주소로
-                  넣으세요. 이미지 파일은 저장소의 public/images/에 별도로
-                  올려야 합니다.
+                  이미지는 ![세션 현장](/images/sessions/week-01.jpg) 또는 HTTPS
+                  주소로 넣으세요. 이미지 파일은 저장소의
+                  public/images/sessions/에 별도로 올려야 합니다.
                 </p>
               </div>
               <button className="button" type="submit">
