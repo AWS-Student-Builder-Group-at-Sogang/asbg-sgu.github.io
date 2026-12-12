@@ -6,6 +6,7 @@ import {
   saveEntry,
   serializeArchive,
 } from "@/lib/archive-editor";
+import { MarkdownEditor } from "@/components/markdown-editor";
 import { Markdown } from "@/components/markdown";
 
 const storageKey = "asbg-archive-workspace-v1";
@@ -111,43 +112,31 @@ export function ArchiveEditor() {
     setDirty(false);
     setMessage("작업본에서 삭제했습니다. 변경 파일을 내려받아 반영해 주세요.");
   }
-  async function importFile(
-    event: ChangeEvent<HTMLInputElement>,
-    markdown = false,
-  ) {
+  async function importFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (file.size > (markdown ? 400000 : 5000000)) {
-      setError(
-        "파일이 너무 큽니다. 본문은 400KB, 아카이브는 5MB 이하로 선택해 주세요.",
-      );
+    if (file.size > 5000000) {
+      setError("아카이브는 5MB 이하로 선택해 주세요.");
       return;
     }
     if (
-      markdown
-        ? form.body &&
-          !window.confirm("현재 본문을 Markdown 파일 내용으로 바꿀까요?")
-        : !window.confirm(
-            "현재 입력과 작업본을 선택한 파일로 교체할까요? 필요한 내용은 먼저 내려받아 주세요.",
-          )
+      !window.confirm(
+        "현재 입력과 작업본을 선택한 파일로 교체할까요? 필요한 내용은 먼저 내려받아 주세요.",
+      )
     )
       return;
     setBusy(true);
     setError("");
     try {
-      const text = await file.text();
-      if (markdown) update("body", text);
-      else {
-        const next = parseArchive(text);
-        persist(next);
-        setForm(emptyEntry());
-        setEditingId(null);
-        setDirty(false);
-        setMessage(
-          "파일을 작업본으로 불러왔습니다. 공개 사이트는 변경되지 않았습니다.",
-        );
-      }
+      const next = parseArchive(await file.text());
+      persist(next);
+      setForm(emptyEntry());
+      setEditingId(null);
+      setDirty(false);
+      setMessage(
+        "파일을 작업본으로 불러왔습니다. 공개 사이트는 변경되지 않았습니다.",
+      );
     } catch {
       setError(
         "파일을 읽을 수 없거나 형식이 올바르지 않습니다. 기존 입력과 작업본은 유지했습니다.",
@@ -364,6 +353,13 @@ export function ArchiveEditor() {
                 <input
                   id="entry-date"
                   type="date"
+                  onClick={(event) => {
+                    try {
+                      event.currentTarget.showPicker?.();
+                    } catch {
+                      /* Keep native keyboard input available in restricted browsers. */
+                    }
+                  }}
                   required
                   value={form.date}
                   onChange={(event) => update("date", event.target.value)}
@@ -401,31 +397,11 @@ export function ArchiveEditor() {
                   onChange={(event) => update("summary", event.target.value)}
                 />
               </div>
-              <div className="field">
-                <label htmlFor="markdown-file">Markdown 본문 파일 업로드</label>
-                <input
-                  id="markdown-file"
-                  type="file"
-                  accept=".md,.markdown,text/markdown,text/plain"
-                  onChange={(event) => void importFile(event, true)}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="entry-body">본문 (Markdown)</label>
-                <textarea
-                  id="entry-body"
-                  required
-                  rows={14}
-                  maxLength={100000}
-                  value={form.body}
-                  onChange={(event) => update("body", event.target.value)}
-                />
-                <p className="hint">
-                  이미지는 ![세션 현장](/images/sessions/week-01.jpg) 또는 HTTPS
-                  주소로 넣으세요. 이미지 파일은 저장소의
-                  public/images/sessions/에 별도로 올려야 합니다.
-                </p>
-              </div>
+              <MarkdownEditor
+                key={editingId ?? "new"}
+                value={form.body}
+                onChange={(body) => update("body", body)}
+              />
               <button className="button" type="submit">
                 작업본에 적용
               </button>

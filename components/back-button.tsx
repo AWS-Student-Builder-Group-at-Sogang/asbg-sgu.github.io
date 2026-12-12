@@ -9,10 +9,11 @@ export function BackButton() {
   useEffect(() => {
     if (pathname !== firstPath.current) navigated.current = true;
   }, [pathname]);
+  if (!/^\/sessions\/(detail|manage)\/?$/.test(pathname)) return null;
   return (
     <button
       type="button"
-      className="button secondary back-button"
+      className="back-button"
       onClick={() => {
         if (
           navigated.current ||
@@ -23,7 +24,7 @@ export function BackButton() {
         else router.push(pathname.startsWith("/sessions/") ? "/sessions" : "/");
       }}
     >
-      뒤로가기
+      ← 뒤로가기
     </button>
   );
 }

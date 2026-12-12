@@ -7,7 +7,7 @@ export default function AboutPage() {
   const links = site.socialLinks;
   return (
     <>
-      <header className="intro">
+      <header className="intro page-intro">
         <p className="eyebrow">AWS Student Builder Group at Sogang Univ</p>
         <h1>함께 배우고, 만들고, 나누는 ASBG</h1>
         <p className="intro-description reading-width">

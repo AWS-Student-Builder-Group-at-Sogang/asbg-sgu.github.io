@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { archive, typeLabels } from "@/lib/content";
-import { Markdown } from "@/components/markdown";
+import { ArticleContent } from "@/components/article-content";
 export function ArchiveDetail() {
   const id = useSearchParams().get("id");
   const entry = archive.find((entry) => entry.id === id);
@@ -19,7 +19,7 @@ export function ArchiveDetail() {
       </section>
     );
   return (
-    <article className="reading-width">
+    <article className="article-page">
       <header className="entry-header">
         <div className="entry-meta">
           <span className="badge">{typeLabels[entry.type]}</span>
@@ -28,8 +28,8 @@ export function ArchiveDetail() {
         <h1>{entry.title}</h1>
         <p className="lead">{entry.summary}</p>
       </header>
-      <Markdown>{entry.body}</Markdown>
-      <div className="separated">
+      <ArticleContent key={entry.id} body={entry.body} />
+      <div className="separated article-bottom">
         <div className="button-row">
           <Link href="/sessions">전체 기록 보기</Link>
         </div>

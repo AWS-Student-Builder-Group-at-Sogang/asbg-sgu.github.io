@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: "세션 및 행사" };
 export default function SessionsPage() {
   return (
     <>
-      <header className="intro">
+      <header className="intro page-intro">
         <p className="eyebrow">ASBG Archive</p>
         <h1>세션 및 행사</h1>
         <p className="intro-description">

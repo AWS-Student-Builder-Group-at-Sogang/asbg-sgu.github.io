@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
-import { archive, entryHref, typeLabels } from "@/lib/content";
+import { ArchiveCard } from "@/components/archive-card";
+import { archive, typeLabels } from "@/lib/content";
 
 export function ArchiveList() {
   const [search, setSearch] = useState("");
@@ -42,21 +42,12 @@ export function ArchiveList() {
           </select>
         </div>
       </div>
-      <p className="muted" role="status">
+      <p className="muted archive-count" role="status">
         {entries.length}개의 기록
       </p>
-      <div className="session-grid">
+      <div className="session-grid" data-count={Math.min(entries.length, 3)}>
         {entries.map((entry) => (
-          <article className="session-card" key={entry.id}>
-            <div className="entry-meta">
-              <span className="badge">{typeLabels[entry.type]}</span>
-              <time dateTime={entry.date}>{entry.date}</time>
-            </div>
-            <h2>
-              <Link href={entryHref(entry.id)}>{entry.title}</Link>
-            </h2>
-            <p>{entry.summary}</p>
-          </article>
+          <ArchiveCard entry={entry} key={entry.id} />
         ))}
       </div>
       {!entries.length && (

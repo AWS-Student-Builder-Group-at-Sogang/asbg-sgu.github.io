@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: "Core Team" };
 export default function CoreTeamPage() {
   return (
     <>
-      <header className="intro">
+      <header className="intro page-intro">
         <p className="eyebrow">함께 만드는 ASBG</p>
         <h1>Core Team</h1>
         <p className="intro-description reading-width">

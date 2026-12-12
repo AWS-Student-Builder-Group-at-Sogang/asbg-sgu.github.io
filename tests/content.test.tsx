@@ -45,3 +45,47 @@ describe("정적 콘텐츠 무결성", () => {
     expect(html).toContain("/images/session.png");
   });
 });
+
+describe("사진 파일명과 경로 보호", () => {
+  it("공백·괄호·한글과 인코딩된 경로를 렌더링한다", () => {
+    const path = "/images/sessions/aws%20%282%29.png";
+    expect(safeMarkdownUrl("/images/sessions/aws (2).png")).toContain(path);
+    expect(safeMarkdownUrl(path)).toContain(path);
+    expect(safeMarkdownUrl("/images/사진.png")).toContain(
+      "%EC%82%AC%EC%A7%84.png",
+    );
+    const html = renderToStaticMarkup(
+      <Markdown>{"![test file](</images/sessions/aws (2).png>)"}</Markdown>,
+    );
+    expect(html).toContain(path);
+    expect(html).toContain("<img");
+  });
+  it("인코딩 우회와 잘못된 경로를 거부한다", () => {
+    for (const path of [
+      "/images/%2e%2e/private",
+      "/images/%252e%252e/private",
+      "/images/a%2fb.png",
+      "/images/a%5cb.png",
+      "/images/%00.png",
+      "/images/%ZZ.png",
+      "/images/./a.png",
+    ])
+      expect(safeMarkdownUrl(path)).toBe("");
+  });
+});
+
+describe("문서 탐색", () => {
+  it("중복 제목에도 고유한 heading ID를 부여하고 코드 복사를 제공한다", () => {
+    const html = renderToStaticMarkup(
+      <Markdown>
+        {"## 같은 제목\n\n## 같은 제목\n\n```js\nconst x = 1;\n```"}
+      </Markdown>,
+    );
+    const ids = [...html.matchAll(/id="(section-\d+)"/g)].map(
+      (match) => match[1],
+    );
+    expect(ids).toHaveLength(2);
+    expect(new Set(ids).size).toBe(2);
+    expect(html).toContain("코드 복사");
+  });
+});
