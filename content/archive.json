@@ -6,5 +6,13 @@
     "type": "TECH_TALK",
     "summary": "test1",
     "body": "# test"
+  },
+  {
+    "id": "261212-test2",
+    "title": "test2",
+    "date": "2026-12-12",
+    "type": "HANDS_ON",
+    "summary": "3-tier architecture",
+    "body": "# 마크다운(Markdown) 테스트 문서\n\n이 문서는 마크다운의 기본 문법과 렌더링 상태를 확인하기 위해 작성된 **샘플 텍스트**입니다.\n ![test file](/images/sessions/aws (2).png)\n\n---\n\n## 1. 텍스트 스타일링\n\n일반 텍스트와 함께 다양한 강조 효과를 테스트할 수 있습니다.\n* **굵게 (Bold)**: 중요한 내용을 강조할 때 사용합니다.\n* *기울임 (Italic)*: 특정 단어나 외래어 등을 표현할 때 유용합니다.\n* ***굵고 기울임 (Bold & Italic)***: 매우 중요한 강조입니다.\n* ~~취소선 (Strikethrough)~~: 수정되거나 삭제된 내용을 나타냅니다.\n* `인라인 코드 (Inline Code)`: 문장 중간에 `const x = 10;`과 같이 코드를 넣을 때 사용합니다.\n\n---\n\n## 2. 목록 (Lists)\n\n### 순서 없는 목록\n* 첫 번째 항목\n* 두 번째 항목\n  * 하위 항목 A\n  * 하위 항목 B\n* 세 번째 항목\n\n### 순서 있는 목록\n1. 기획 및 설계\n2. 개발 및 구현\n3. 테스트 및 배포\n\n### 체크리스트 (Task List)\n- [x] 마크다운 기본 문법 확인\n- [x] 코드 블록 테스트\n- [ ] 최종 배포 확인\n\n---\n\n## 3. 인용문 (Blockquotes)\n\n> \"단순함은 궁극의 정교함이다.\"\n> — 레오나르도 다 빈치\n\n중첩 인용문도 지원합니다.\n> 첫 번째 단계의 인용문입니다.\n>> 두 번째 단계의 중첩 인용문입니다.\n\n---\n\n## 4. 코드 블록 (Code Blocks)\n\n다양한 프로그래밍 언어의 구문 강조(Syntax Highlighting)를 테스트합니다.\n\n```python\ndef greet(name: str) -> str:\n    \"\"\"사용자에게 인사말을 반환하는 함수\"\"\"\n    return f\"안녕하세요, {name}님! 마크다운 테스트 중입니다.\"\n\nif __name__ == \"__main__\":\n    print(greet(\"개발자\"))\n```\n\n```javascript\nconst items = ['사과', '바나나', '오렌지'];\nitems.forEach((item, index) => {\n  console.log(`${index + 1}: ${item}`);\n});\n```\n\n---\n\n## 5. 표 (Tables)\n\n데이터를 깔끔하게 정리할 때 사용합니다.\n\n| 기능 | 지원 여부 | 비고 |\n| :--- | :---: | ---: |\n| 헤더 및 텍스트 | O | 기본 지원 |\n| 코드 블록 | O | 언어별 하이라이팅 |\n| 표 정렬 | O | 좌측, 중앙, 우측 |\n| 수식 (LaTeX) | O | 환경에 따라 다름 |\n\n---\n\n## 6. 링크 및 수식\n\n* **링크 테스트**: [Google 홈페이지로 이동](https://www.google.com)\n* **인라인 수식**: 아인슈타인의 질량-에너지 등가원리는 $E = mc^2$ 입니다.\n* **블록 수식**:\n$$\n\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}\n$$\n\n---\n\n*작성 완료: 테스트 용도로 자유롭게 수정하여 사용하세요.*"
   }
 ]
